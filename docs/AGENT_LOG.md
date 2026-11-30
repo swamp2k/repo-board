@@ -27,3 +27,9 @@
   - Reverted `NOW.md` to the `main` version so the project bookmark is preserved (supersedes the `NOW.md` update noted above).
 - **Gotchas/Decisions:** Applied after owner review; documentation only.
 - **Next steps:** Review and merge `chore/unify-agent-docs`.
+
+## 2026-11-30 — Copy prompt uses the AGENTS.md pointer convention
+- **Agent used:** Claude Opus 5.5
+- **Summary of changes:** `promptsFor` now tells agents to keep guidance in `AGENTS.md` and make `CLAUDE.md` the exact pointer, instead of keeping both identical. Added prompt tests.
+- **Gotchas/Decisions:** Differing files still require the owner's choice. `NOW.md` left unchanged to preserve its pending deploy steps.
+- **Next steps:** Merge, then deploy manually (`npx wrangler deploy`); this also ships the pending deploy-badge change.
