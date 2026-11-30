@@ -41,3 +41,19 @@ console.log("all tests passed");
   if (board.contractVersion !== 1 || lane.repos[0].nextStep !== "b" || !lane.repos[0].resumePrompt) throw new Error("buildBoard failed");
   console.log("buildBoard ok");
 }
+
+// Copy prompt: guidance in AGENTS.md only, CLAUDE.md is the exact pointer
+{
+  const { promptsFor, CLAUDE_POINTER } = await import("../src/worker.js");
+  assert.equal(CLAUDE_POINTER, "@AGENTS.md\n\nDo not add project-specific guidance here. If guidance needs to change, update AGENTS.md instead.");
+  for (const now of [null, { text: NOW }]) {
+    const { prompt } = promptsFor(repo({ now }));
+    assert.ok(prompt.includes(`\n\n${CLAUDE_POINTER}\n\n`));
+    assert.ok(prompt.includes("wait for my choice"));
+    assert.ok(prompt.includes("leave the layout alone"));
+    assert.ok(!/update both identically|keep them aligned|with identical contents\. If only one/.test(prompt));
+  }
+  // The multi-line prompt survives the page's HTML attribute.
+  assert.ok(renderBoard([repo({ now: { text: NOW } })], now).includes("@AGENTS.md\n\nDo not add project-specific guidance here."));
+  console.log("copy prompt ok");
+}
