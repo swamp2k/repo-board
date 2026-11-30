@@ -33,3 +33,9 @@
 - **Summary of changes:** `promptsFor` now tells agents to keep guidance in `AGENTS.md` and make `CLAUDE.md` the exact pointer, instead of keeping both identical. Added prompt tests.
 - **Gotchas/Decisions:** Differing files still require the owner's choice. `NOW.md` left unchanged to preserve its pending deploy steps.
 - **Next steps:** Merge, then deploy manually (`npx wrangler deploy`); this also ships the pending deploy-badge change.
+
+## 2026-11-30 — Combine the live board into main with T3 off
+- **Agent used:** Claude Opus 5.5
+- **Summary of changes:** Combined the live version (`523eb38`, deployed 2026-11-04) with main's deploy badges and pointer prompt. Set `T3_MODE = "disabled"`; kept the layout and Mark done.
+- **Gotchas/Decisions:** Left out `2fd9096` (Retire archives directly). Pilot configs not copied because they contain account emails and this repo is public; `keep_vars` preserves those values. T3 Durable Object data kept. Supersedes PR #7.
+- **Next steps:** Review, merge, deploy manually, then check the board, Mark done, Access, bindings and Nexus.

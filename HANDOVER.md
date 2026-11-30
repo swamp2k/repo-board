@@ -5,6 +5,8 @@ A kanban-style board over all of swamp2k's GitHub repos. One card per repo. One 
 
 Purpose: Martin keeps losing track of what he was doing inside each project. Each repo carries a `NOW.md` "where I left off" bookmark; the board shows those bookmarks and sorts repos into lanes.
 
+> **2026-11-30:** the live four-column layout and Mark done (`src/done.js`) were combined into main. T3 (`src/t3*.js`) is off but kept, with its Durable Object data. Mark done is the only write to GitHub; sections below that say the board never writes predate it.
+
 ## Files
 - `src/worker.js` — the Worker (data fetch, lane rules, HTML)
 - `src/deploys.js` — optional Cloudflare lookup: Pages projects, Workers and their Git build triggers, matched to repos
