@@ -20,3 +20,10 @@
 - **Next steps:**
   - Review and merge `chore/unify-agent-docs` into `main` when ready.
   - Proceed with `NOW.md` next steps: deploy Worker (`npx wrangler deploy` or connect Git build in Cloudflare), set `CF_API_TOKEN`, and verify deploy badges live.
+
+## 2026-11-30 — Supervisor review corrections
+- **Agent used:** Claude Opus 5.5 (Supervisor)
+- **Summary of changes:**
+  - Reverted `NOW.md` to the `main` version so the project bookmark is preserved (supersedes the `NOW.md` update noted above).
+- **Gotchas/Decisions:** Applied after owner review; documentation only.
+- **Next steps:** Review and merge `chore/unify-agent-docs`.
