@@ -33,3 +33,9 @@
 - **Summary of changes:** `promptsFor` now tells agents to keep guidance in `AGENTS.md` and make `CLAUDE.md` the exact pointer, instead of keeping both identical. Added prompt tests.
 - **Gotchas/Decisions:** Differing files still require the owner's choice. `NOW.md` left unchanged to preserve its pending deploy steps.
 - **Next steps:** Merge, then deploy manually (`npx wrangler deploy`); this also ships the pending deploy-badge change.
+
+## 2026-11-30 — Prepare T3 retirement
+- **Agent used:** Claude Opus 5.5
+- **Summary of changes:** Added an unbound `T3AuthStore` stub and its migration history so `main` can replace the live T3 pilot without deleting stored data. Kept the pilot's `preview_urls = false` and log settings.
+- **Gotchas/Decisions:** The live Worker (version 33, 2026-11-04) was deployed from a feature branch, not `main`. Deleting the namespace needs a separate `deleted_classes` migration and owner approval.
+- **Next steps:** Owner approves and deploys; then check the board, Access redirect, preview URLs and Nexus.

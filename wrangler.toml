@@ -1,6 +1,9 @@
 name = "repo-board"
 main = "src/entry.js"
 compatibility_date = "2026-10-01"
+workers_dev = true
+# The workers.dev URL is protected by Cloudflare Access; version preview URLs are not.
+preview_urls = false
 
 # Not a secret: the Cloudflare account that the deploy badges read from.
 [vars]
@@ -9,3 +12,14 @@ CF_ACCOUNT_ID = "98b26d7882ddf77fcd45529f35b11202"
 # Secrets (not in this file):
 #   npx wrangler secret put GITHUB_TOKEN
 #   npx wrangler secret put CF_API_TOKEN   (optional, read-only, enables the deploy badges)
+
+[observability]
+redact_query_string = true
+
+[observability.logs]
+enabled = false
+
+# T3 is retired. The class stays exported, without a binding, so its stored data is not deleted.
+[[migrations]]
+tag = "t3-auth-store-v1"
+new_sqlite_classes = ["T3AuthStore"]

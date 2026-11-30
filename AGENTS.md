@@ -32,6 +32,8 @@ Defined in `wrangler.toml` and read at runtime via `env`:
   - `GITHUB_TOKEN` (required) — read-only GitHub fine-grained token (Contents, Pull requests, Metadata).
   - `CF_API_TOKEN` (optional) — read-only Cloudflare token (Pages Read, Workers Scripts Read, Workers CI Read, scoped to this account). When absent or failing, deploy badges are hidden and the board still renders normally.
 - No KV, D1, R2, or Durable Object bindings are configured.
+- `T3AuthStore` is a retired Durable Object stub kept only so its existing data is not deleted. Do not remove it or its migration without the owner's approval.
+- Keep `preview_urls = false`: version preview URLs are not covered by Cloudflare Access.
 
 ## Commands
 
