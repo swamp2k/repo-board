@@ -64,7 +64,7 @@ assert.equal(deploysFor("repo-board", list, "2026-11-05T00:00:00Z")[0].repoNewer
 const now = Date.parse("2026-11-06T12:00:00Z");
 const repo = (o) => ({ name: "r", url: "u", pushedAt: "2026-11-05T00:00:00Z", isPrivate: false, isArchived: false, now: null, pullRequests: { totalCount: 0, nodes: [] }, ...o });
 const repos = [repo({ name: "nexus" }), repo({ name: "repo-board" }), repo({ name: "lonely" })];
-const withDeploys = renderBoard(repos, now, list);
+const withDeploys = renderBoard(repos, now, "disabled", list);
 assert(withDeploys.includes("Worker</b> nexus · Git build"));
 assert(withDeploys.includes("Worker</b> repo-board · by hand"));
 assert(withDeploys.includes("repo is newer"));

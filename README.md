@@ -11,7 +11,7 @@ Lanes:
 
 Cards fade the longer they go untouched. "Resume" copies a prompt to paste into Claude Code or Codex.
 
-It only reads from GitHub (and, if you add the token, from Cloudflare). It never writes to your repos.
+It only reads from GitHub (and, if you add the token, from Cloudflare). The only write is **Mark done**, which sets `Next step: Done` and `Updated:` in one repo's NOW.md with a small commit. It needs Cloudflare Access, an email in `DONE_EMAILS`, and a `GITHUB_TOKEN` with Contents: write. T3 is off (`T3_MODE = "disabled"`).
 
 ## Deploy (once)
 

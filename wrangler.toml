@@ -1,11 +1,39 @@
 name = "repo-board"
 main = "src/entry.js"
 compatibility_date = "2026-10-01"
+workers_dev = true
+# The workers.dev URL is protected by Cloudflare Access; version preview URLs are not.
+preview_urls = false
+# Keep live-only variables: ACCESS_TEAM_DOMAIN, ACCESS_AUD, ACCESS_ALLOWED_EMAILS, DONE_EMAILS (Mark done).
+keep_vars = true
 
 # Not a secret: the Cloudflare account that the deploy badges read from.
 [vars]
 CF_ACCOUNT_ID = "98b26d7882ddf77fcd45529f35b11202"
+BOARD_ORIGIN = "https://repo-board.sr-goodjob.workers.dev"
+T3_MODE = "disabled"
+T3_DISCOVERY = "0"
 
 # Secrets (not in this file):
 #   npx wrangler secret put GITHUB_TOKEN
 #   npx wrangler secret put CF_API_TOKEN   (optional, read-only, enables the deploy badges)
+
+[observability]
+redact_query_string = true
+
+[observability.logs]
+enabled = false
+
+# T3 is off, but its stored data is kept. Do not remove the class, binding or migration without the owner's approval.
+[[durable_objects.bindings]]
+name = "T3_AUTH_STORE"
+class_name = "T3AuthStore"
+
+[[migrations]]
+tag = "t3-auth-store-v1"
+new_sqlite_classes = ["T3AuthStore"]
+
+[[ratelimits]]
+name = "T3_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
